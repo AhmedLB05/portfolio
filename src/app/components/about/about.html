@@ -1,0 +1,59 @@
+<section id="about" class="about-section">
+  <div class="container">
+    <p class="section-label">01 — Sobre mí</p>
+    <div class="about-top">
+      <div class="about-text">
+        <h2>Desarrollador<br>Multiplataforma<br><em>full stack</em></h2>
+        <p>
+          Soy Ahmed Lhaouchi Briki, desarrollador especializado en el ecosistema
+          <strong>Java (Spring Boot)</strong> y frontend con <strong>Angular</strong>.
+          También creo aplicaciones móviles con <strong>Flutter/Dart</strong> y gestiono
+          bases de datos relacionales y NoSQL.
+        </p>
+        <p>
+          Orientado a Clean Code, pruebas automatizadas con JUnit 5 y buenas prácticas
+          de arquitectura. Actualmente cursando el Grado Superior en DAM en el IES Fernando III (Jaén).
+        </p>
+        <div class="contact-pills">
+          <a href="mailto:ahmedlhabri26@gmail.com">ahmedlhabri26@gmail.com</a>
+          <a href="https://github.com/AhmedLB05" target="_blank">github.com/AhmedLB05</a>
+          <a href="https://linkedin.com/in/ahmedLB" target="_blank">linkedin.com/in/ahmedLB</a>
+        </div>
+      </div>
+      <div class="skills-grid">
+        @for (group of skills; track group.group) {
+          <div class="skill-group">
+            <p class="group-label">{{ group.group }}</p>
+            <div class="tags">
+              @for (item of group.items; track item) {
+                <span class="tag">{{ item }}</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="experience">
+      <p class="section-label" style="margin-bottom: 2rem;">Experiencia</p>
+      <div class="exp-grid">
+        @for (exp of experience; track exp.role) {
+          <div class="exp-card">
+            <div class="exp-header">
+              <div>
+                <h3>{{ exp.role }}</h3>
+                <span class="exp-type">{{ exp.type }}</span>
+              </div>
+              <span class="exp-period">{{ exp.period }}</span>
+            </div>
+            <ul>
+              @for (item of exp.items; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+<section id="hero" class="hero">
+  <div class="noise"></div>
+  <div class="grid-lines"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Hola, soy</p>
+    <h1>Ahmed Lhaouchi<br><span class="surname">Briki</span></h1>
+    <p class="typewriter">{{ typed() }}<span class="cursor">|</span></p>
+    <p class="stack-badges">
+      <span class="badge java">Java · Spring Boot</span>
+      <span class="badge angular">Angular</span>
+      <span class="badge flutter">Flutter · Dart</span>
+      <span class="badge db">MySQL · AWS</span>
+    </p>
+    <div class="cta-row">
+      <button class="btn-primary" (click)="scrollTo('projects')">Ver proyectos</button>
+      <button class="btn-ghost" (click)="scrollTo('contact')">Contacto</button>
+    </div>
+  </div>
+  <div class="scroll-hint" (click)="scrollTo('about')">
+    <span>scroll</span>
+    <div class="arrow"></div>
+  </div>
+</section>

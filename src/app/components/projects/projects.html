@@ -1,0 +1,82 @@
+<section id="projects" class="projects-section">
+  <div class="container">
+    <p class="section-label">02 — Proyectos</p>
+    <h2>Lo que he construido</h2>
+
+    <div class="filters">
+      @for (f of filters; track f.value) {
+        <button
+          [class.active]="activeFilter() === f.value"
+          (click)="activeFilter.set(f.value)">
+          {{ f.label }}
+        </button>
+      }
+    </div>
+
+    @if (loading()) {
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Cargando proyectos desde GitHub…</p>
+      </div>
+    }
+
+    @if (error()) {
+      <p class="error-msg">No se pudieron cargar los repositorios. Comprueba tu conexión.</p>
+    }
+
+    @if (!loading() && !error()) {
+      <div class="projects-grid">
+        @for (project of filtered(); track project.repo.id) {
+          <div class="project-card" [class.flutter]="project.category === 'flutter'" [class.angular]="project.category === 'angular'" [class.java]="project.category === 'java'">
+            <div class="card-header">
+              <div class="card-meta">
+                <span class="lang-dot" [style.background]="langColor(project.repo.language)"></span>
+                <span class="lang">{{ project.repo.language ?? 'N/A' }}</span>
+                <span class="cat-badge" [class]="project.category">{{ project.category }}</span>
+              </div>
+              <span class="date">{{ formatDate(project.repo.updated_at) }}</span>
+            </div>
+
+            <h3>{{ project.repo.name }}</h3>
+            <p class="desc">{{ project.repo.description ?? 'Sin descripción' }}</p>
+
+            @if (project.repo.topics.length) {
+              <div class="topics">
+                @for (topic of project.repo.topics.slice(0, 4); track topic) {
+                  <span class="topic">{{ topic }}</span>
+                }
+              </div>
+            }
+
+            <div class="card-footer">
+              <div class="stats">
+                <span>⭐ {{ project.repo.stargazers_count }}</span>
+                <span>🍴 {{ project.repo.forks_count }}</span>
+              </div>
+              <div class="actions">
+                @if (project.hasFlutterWeb) {
+                  <button class="btn-demo" (click)="openDemo(project)">▶ Demo web</button>
+                }
+                <a [href]="project.repo.html_url" target="_blank" class="btn-repo">GitHub →</a>
+                @if (project.repo.homepage) {
+                  <a [href]="project.repo.homepage" target="_blank" class="btn-live">Live ↗</a>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      @if (filtered().length === 0) {
+        <p class="empty">No hay proyectos en esta categoría aún.</p>
+      }
+    }
+  </div>
+</section>
+
+@if (selectedDemo()) {
+  <app-flutter-demo
+    [project]="selectedDemo()!"
+    (close)="closeDemo()">
+  </app-flutter-demo>
+}

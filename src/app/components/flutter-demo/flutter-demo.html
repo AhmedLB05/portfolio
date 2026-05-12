@@ -1,0 +1,19 @@
+<div class="overlay" (click)="onOverlayClick($event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h3>{{ project.repo.name }}</h3>
+        <p>Flutter Web — demo interactiva</p>
+      </div>
+      <button class="btn-close" (click)="close.emit()">✕</button>
+    </div>
+    <div class="demo-body">
+      <div class="demo-icon">▶</div>
+      <p>Esta demo se abre en una nueva pestaña para garantizar la mejor experiencia.</p>
+      <a [href]="project.flutterWebUrl" target="_blank" class="btn-launch" (click)="close.emit()">
+        Abrir demo en vivo ↗
+      </a>
+      <span class="demo-hint">Flutter Web · GitHub Pages</span>
+    </div>
+  </div>
+</div>

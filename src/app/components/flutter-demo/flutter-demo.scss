@@ -1,0 +1,105 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal {
+  background: #111;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  width: 100%;
+  max-width: 480px;
+  overflow: hidden;
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: #fff;
+      margin: 0;
+    }
+
+    p {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: #4693de;
+      margin: 0.25rem 0 0;
+    }
+
+    .btn-close {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.5);
+      width: 32px; height: 32px;
+      border-radius: 2px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+      flex-shrink: 0;
+      &:hover { color: #fff; border-color: rgba(255,255,255,0.3); }
+    }
+  }
+
+  .demo-body {
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+
+    .demo-icon {
+      font-size: 2.5rem;
+      opacity: 0.4;
+    }
+
+    p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.7;
+      max-width: 300px;
+    }
+
+    .btn-launch {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      padding: 0.9rem 2rem;
+      background: #4693de;
+      color: #fff;
+      border: none;
+      border-radius: 2px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+      &:hover { background: #5aa3e8; }
+    }
+
+    .demo-hint {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.1em;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

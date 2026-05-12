@@ -1,0 +1,13 @@
+<nav [class.scrolled]="scrolled()">
+  <div class="nav-inner">
+    <span class="logo" (click)="scrollTo('hero')">ALB</span>
+    <ul class="links" [class.open]="menuOpen()">
+      @for (link of links; track link.anchor) {
+        <li><button (click)="scrollTo(link.anchor)">{{ link.label }}</button></li>
+      }
+    </ul>
+    <button class="burger" (click)="menuOpen.set(!menuOpen())" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
